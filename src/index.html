@@ -1,34 +1,73 @@
 <!doctype html>
-
-<html>
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
     <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
     <!-- do not remove this line! -->
-    <title>UOC Boilerplate</title>
+    <title>Inicio</title>
   </head>
-  <body>
-    <div class="uoc-container">
-      <picture>
-        <source
-          srcset="./assets/images/logo.png?as=webp&width=350"
-          type="image/webp"
-        />
-        <img
-          src="./assets/images/logo.png?width=350"
-          alt="Universitat Oberta de Catalunya"
-          class="uoc-logo"
-        />
-      </picture>
-      <h1 class="uoc-title">Hello, UOC!</h1>
-      <p>
-        This is a starter template for the Advanced HTML and CSS Tools courses
-        from the Master's Program in Multimedia Applications and the Master's
-        Program in Web App and Website Development at the Universitat Oberta de
-        Catalunya.
-      </p>
-    </div>
+  <body class="pagina-inicio">
+    <include src="./views/header.html"></include>
+
+    <main class="portada" id="contenido">
+      <div class="cartel">
+        <p class="cartel__datos-jornada">Primera edición - 2026 - Barcelona</p>
+
+        <h1 class="cartel__titulo">
+          Historias de la
+          <span class="cartel__grand-line">Grand<br />Line</span>
+        </h1>
+
+        <figure class="cartel__contenedor-imagen">
+          <img
+            class="cartel__imagen-luffy"
+            src="./assets/images/index/portada-one-piece.jpg"
+            alt="Luffy, de One Piece, riendo entre nubes blancas y rayos rojos."
+            width="736"
+            height="1041"
+            fetchpriority="high"
+          />
+        </figure>
+
+        <div class="cartel__informacion">
+          <p class="cartel__frase">Tu imaginación es lo importante</p>
+
+          <p class="cartel__texto">
+            Aprenderás a crear personajes y a escribir tus propias aventuras inspiradas en el anime y el manga.
+          </p>
+
+          <a class="cartel__enlace-blog" href="./blog.html">Descubre cómo empezar tu historia</a>
+        </div>
+
+        <p class="cartel__texto-lateral">Jornadas de escritura, anime y manga</p>
+
+        <div class="cartel__fecha">
+          <span class="cartel__dia">6</span>
+          <span class="cartel__mes">Diciembre de 2026</span>
+          <span class="cartel__ciudad">Barcelona</span>
+        </div>
+
+        <div class="cartel__curso">
+          <section class="curso-personajes" aria-labelledby="titulo-curso">
+            <div class="curso-personajes__informacion">
+              <p class="curso-personajes__subtitulo">Concurso de relatos inspirados en el anime</p>
+
+              <h2 class="curso-personajes__titulo" id="titulo-curso">Tu personaje,<br />tu propia aventura.</h2>
+
+              <p class="curso-personajes__texto">
+                Inventa un personaje y cuenta su aventura en el mundo de One Piece. Puedes acompañar tu relato con un
+                dibujo.
+              </p>
+            </div>
+
+            <a class="curso-personajes__enlace-docentes btn btn-outline-light" href="./speakers.html">
+              Conoce a los docentes
+            </a>
+          </section>
+        </div>
+      </div>
+    </main>
     <include src="./views/footer.html"></include>
     <script type="module" src="./assets/scripts/main.js"></script>
     <!-- do not remove this line! -->

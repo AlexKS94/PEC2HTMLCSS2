@@ -1,0 +1,202 @@
+@use 'variables' as var;
+@use 'functions' as fun;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var.$fuente-texto;
+  line-height: 1.6;
+  color: var.$color-texto-principal;
+  background-color: var.$color-fondo-pagina;
+}
+
+main {
+  flex: 1;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var.$color-enlaces;
+}
+
+:focus-visible {
+  outline: 3px solid var.$color-enlaces;
+  outline-offset: 4px;
+}
+
+.cabecera {
+  border-bottom: 1px solid var.$color-bordes;
+  background-color: var.$color-fondo-cabecera;
+
+  &__menu-principal {
+    padding-block: fun.separacion(2);
+  }
+
+  &__contenedor {
+    gap: fun.separacion(2);
+  }
+
+  &__enlace-inicio {
+    display: inline-flex;
+    gap: fun.separacion(3);
+    align-items: center;
+    max-width: 100%;
+    margin-right: 0;
+    color: var.$color-texto-principal;
+    white-space: normal;
+  }
+
+  &__titulo {
+    font-family: var.$fuente-titulos;
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+
+  &__subtitulo {
+    display: block;
+    font-family: var.$fuente-texto;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var.$color-texto-secundario;
+  }
+
+  &__boton-menu {
+    border-color: var.$color-bordes;
+  }
+
+  &__lista-enlaces {
+    gap: fun.separacion(2);
+    margin-left: auto;
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+  }
+
+  &__enlace {
+    font-weight: 700;
+    color: var.$color-texto-principal;
+
+    &:hover {
+      color: var.$color-enlaces;
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    &[aria-current='page'] {
+      color: var.$color-enlaces;
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+}
+
+.pie {
+  margin-top: fun.separacion(2);
+  padding-block: fun.separacion(2);
+  border-top: 1px solid var.$color-bordes;
+  color: var.$color-texto-principal;
+  background-color: var.$color-fondo-cabecera;
+
+  &__datos-proyecto {
+    max-width: 46rem;
+    margin-inline: auto;
+    padding-bottom: fun.separacion(2);
+    text-align: center;
+  }
+
+  &__texto {
+    margin-bottom: fun.separacion(3);
+  }
+
+  &__menu-inferior {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fun.separacion(2) fun.separacion(6);
+    align-items: center;
+    justify-content: space-between;
+    padding-block: fun.separacion(2);
+    border-top: 1px solid var.$color-bordes;
+  }
+
+  &__enlace-inicio {
+    display: inline-flex;
+    gap: fun.separacion(3);
+    align-items: center;
+    max-width: 100%;
+    color: var.$color-texto-principal;
+    text-decoration: none;
+  }
+
+  &__logo {
+    flex-shrink: 0;
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+  }
+
+  &__titulo {
+    font-family: var.$fuente-titulos;
+    font-size: 1.125rem;
+    font-weight: 400;
+  }
+
+  &__subtitulo {
+    display: block;
+    font-family: var.$fuente-texto;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var.$color-texto-secundario;
+  }
+
+  &__menu {
+    max-width: 100%;
+    margin-left: auto;
+  }
+
+  &__lista-enlaces {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fun.separacion(2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__enlace {
+    display: inline-block;
+    padding: fun.separacion(2);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var.$color-texto-principal;
+    text-decoration: none;
+
+    &:hover {
+      color: var.$color-enlaces;
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    &[aria-current='page'] {
+      color: var.$color-enlaces;
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+  }
+}

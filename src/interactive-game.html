@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <!-- do not remove this line! -->
+    <title>Juego interactivo</title>
+  </head>
+  <body>
+    <include src="./views/header.html"></include>
+
+    <main id="contenido" class="juego">
+      <header class="juego__cabecera">
+        <h1 class="juego__titulo">Juego interactivo</h1>
+        <p>
+          Además de escribir tu aventura, puedes practicar el dibujo con este juego inspirado en One Piece. Fíjate en la
+          imagen de referencia e intenta copiarla en el recuadro de al lado. Puedes dibujar con el ratón, un lápiz
+          táctil o el dedo.
+        </p>
+      </header>
+
+      <div class="juego__contenido" data-juego>
+        <section class="juego__resultado" aria-labelledby="titulo-puntuacion">
+          <h2 class="juego__subtitulo" id="titulo-puntuacion">Puntuación</h2>
+
+          <p class="juego__puntuacion" data-puntuacion>- / 100</p>
+
+          <div
+            class="progress juego__progreso"
+            role="progressbar"
+            aria-label="Parecido con el dibujo de referencia"
+            aria-valuenow="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            data-progreso
+          >
+            <div class="progress-bar" data-barra></div>
+          </div>
+
+          <p class="juego__mensaje" role="status" aria-live="polite" data-mensaje>
+            Cuando acabes el dibujo. Pulsa "valorar dibujo" para saber tu puntuación.
+          </p>
+        </section>
+
+        <div class="juego__paneles">
+          <section class="juego__panel" aria-labelledby="titulo-modelo">
+            <h2 class="juego__subtitulo" id="titulo-modelo">Imagen a copiar</h2>
+
+            <div class="juego__marco">
+              <canvas
+                class="juego__referencia"
+                width="480"
+                height="480"
+                role="img"
+                aria-label="Dibujo de referencia"
+                data-referencia
+              >
+                Dibujo de referencia para copiar.
+              </canvas>
+            </div>
+
+            <p class="juego__nombre" data-nombre></p>
+          </section>
+
+          <section class="juego__panel" aria-labelledby="titulo-dibujo">
+            <h2 class="juego__subtitulo" id="titulo-dibujo">Tu dibujo</h2>
+
+            <div class="juego__marco">
+              <canvas
+                class="juego__lienzo"
+                width="480"
+                height="480"
+                aria-label="Lienzo para dibujar con ratón, lápiz táctil o dedo"
+                data-lienzo
+              >
+              </canvas>
+            </div>
+
+            <p class="juego__ayuda">Intenta imitar el dibujo en la posición exacta.</p>
+          </section>
+        </div>
+
+        <div class="juego__herramientas" role="group" aria-label="Herramientas de dibujo">
+          <button class="juego__herramienta" type="button" aria-pressed="true" data-herramienta="lapiz">
+            <i data-lucide="pencil" aria-hidden="true"></i>
+            Lápiz
+          </button>
+
+          <button class="juego__herramienta" type="button" aria-pressed="false" data-herramienta="goma">
+            <i data-lucide="eraser" aria-hidden="true"></i>
+            Goma
+          </button>
+        </div>
+
+        <div class="juego__acciones">
+          <button class="btn btn-outline-primary" type="button" data-nuevo>
+            <i data-lucide="refresh-cw" aria-hidden="true"></i>
+            Nuevo reto
+          </button>
+
+          <button class="btn btn-outline-primary" type="button" data-borrar>
+            <i data-lucide="trash-2" aria-hidden="true"></i>
+            Borrar dibujo
+          </button>
+
+          <button class="btn btn-primary" type="button" data-evaluar>
+            <i data-lucide="check" aria-hidden="true"></i>
+            Valorar dibujo
+          </button>
+        </div>
+
+        <p class="juego__nota">
+          La puntuación va en función de la posición de tu dibujo respecto del original y de tu precisión. No es una
+          valoración artística.
+        </p>
+      </div>
+
+      <noscript> Activa JavaScript para utilizar el juego de dibujo. </noscript>
+    </main>
+
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+    <!-- do not remove this line! -->
+  </body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "plugins": ["stylelint-order"],
+  "ignoreFiles": ["node_modules/**", "dist/**", ".parcel-cache/**"],
+  "rules": {
+    "selector-class-pattern": [
+      "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*(?:__[a-z0-9]+(?:-[a-z0-9]+)*)?(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$",
+      {
+        "resolveNestedSelectors": true
+      }
+    ],
+    "max-nesting-depth": 2,
+    "declaration-no-important": true,
+    "selector-max-id": 0,
+    "color-hex-length": "long",
+    "order/order": ["custom-properties", "declarations", "rules"]
+  }
+}

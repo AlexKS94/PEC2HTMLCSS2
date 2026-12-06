@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" type="text/css" href="./assets/styles/main.scss" />
+    <!-- do not remove this line! -->
+    <title>Blog</title>
+  </head>
+  <body>
+    <include src="./views/header.html"></include>
+
+    <main id="contenido">
+      <article class="articulo" aria-labelledby="titulo-articulo">
+        <header class="articulo__portada">
+          <img class="articulo__imagen-portada" src="./assets/images/blog/hero.png" alt="" fetchpriority="high" />
+
+          <div class="articulo__texto-portada">
+            <p class="articulo__subtitulo">El cuaderno de las jornadas</p>
+            <h1 class="articulo__titulo" id="titulo-articulo">Tu personaje, tu historia, tu aventura</h1>
+            <p class="articulo__autor">Por Alexander Kohl Sala</p>
+          </div>
+        </header>
+
+        <div class="articulo__contenido">
+          <div class="articulo__introduccion">
+            <aside class="articulo__frase-destacada">
+              <blockquote>
+                <p>Para empezar una historia puedes hacerte una pregunta: ¿qué le pasaría a mi personaje si...?</p>
+              </blockquote>
+            </aside>
+
+            <div class="articulo__texto-inicial">
+              <p>
+                Si te gusta One Piece, seguramente alguna vez has imaginado cómo sería formar parte de una tripulación o
+                descubrir una isla de la Grand Line. En estas jornadas queremos que aproveches esas ideas para escribir
+                tu propia aventura.
+              </p>
+              <p>
+                En Historias de la Grand Line encontrarás charlas, talleres y cursos de escritura inspirados en el anime
+                y el manga. Trabajaremos los personajes, los diálogos y la organización del relato. También podrás
+                dibujar a tu protagonista para acompañar la historia que presentes al concurso.
+              </p>
+            </div>
+          </div>
+
+          <section class="articulo__seccion" aria-labelledby="titulo-pasos">
+            <h2 id="titulo-pasos">Tres pasos antes de zarpar</h2>
+
+            <ol class="articulo__lista-pasos">
+              <li>
+                <h3>Decide qué quiere tu personaje</h3>
+                <p>
+                  Piensa quién va a protagonizar tu historia y qué quiere conseguir. Puede buscar una isla que no
+                  aparece en los mapas, recuperar un cuaderno perdido o encontrar una tripulación. Tener claro su
+                  objetivo te ayudará a decidir por dónde empezar.
+                </p>
+              </li>
+              <li>
+                <h3>Ponle un problema en el camino</h3>
+                <p>
+                  Ahora piensa qué le impide conseguirlo. Quizá su barco se ha quedado sin rumbo, alguien le ha robado
+                  el mapa o tiene miedo de salir al mar. Ese problema le dará un motivo para actuar y te ayudará a
+                  continuar la historia.
+                </p>
+              </li>
+              <li>
+                <h3>Escribe cómo intenta resolverlo</h3>
+                <p>
+                  Cuenta qué hace tu personaje, con quién habla y qué decisiones toma. No hace falta escribir una
+                  aventura muy larga. Puedes empezar con una escena y darle un final que explique qué ha conseguido o
+                  qué ha cambiado después de lo ocurrido.
+                </p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="articulo__seccion" aria-labelledby="titulo-estilo">
+            <h2 id="titulo-estilo">Una aventura inspirada en tus mangas favoritos</h2>
+            <p>
+              Durante las jornadas hablaremos de lo que nos gusta de las historias de anime y manga: sus personajes, las
+              relaciones entre ellos, el humor o los momentos de tensión. Después llevaremos esas ideas a los talleres
+              para practicar con nuestros propios relatos.
+            </p>
+            <p>
+              Imagina, por ejemplo, a una cartógrafa que quiere dibujar el mapa de una isla, pero tiene miedo al mar. Un
+              día encuentra una tripulación dispuesta a llevarla hasta allí. ¿Se atreverá a subir al barco? ¿Les contará
+              que tiene miedo? Con esa situación ya puedes empezar a escribir sus conversaciones y lo que ocurre durante
+              el viaje.
+            </p>
+            <p>
+              Si también te gusta dibujar, puedes hacer un boceto de la cartógrafa, de su cuaderno o del barco en el que
+              viaja. Te puede ayudar a imaginar los detalles que después describirás en el relato. Ese dibujo también
+              podrá acompañar tu propuesta para el concurso.
+            </p>
+          </section>
+        </div>
+
+        <figure class="articulo__contenedor-imagen">
+          <a
+            class="articulo__ampliar-imagen"
+            href="./assets/images/blog/body.png"
+            data-ampliar-imagen
+            data-type="image"
+            data-gallery="blog"
+            data-title="Bocetos para la historia de una manga."
+            aria-label="Ampliar los bocetos de la cartógrafa"
+          >
+            <img
+              class="articulo__imagen"
+              src="./assets/images/blog/body.png"
+              alt="Una persona dibuja un personaje en un cuaderno junto a sus materiales de ilustración."
+              loading="lazy"
+            />
+          </a>
+
+          <figcaption class="articulo__descripcion-imagen">
+            Dibujar a tu personaje puede ayudarte a imaginar los detalles de su historia.
+          </figcaption>
+        </figure>
+
+        <div class="articulo__contenido">
+          <section class="articulo__seccion" aria-labelledby="titulo-concurso">
+            <h2 id="titulo-concurso">Prepara tu relato para el concurso</h2>
+            <p>
+              El concurso consiste en escribir un relato inspirado en el anime y el manga. Puedes inventar una aventura
+              dentro del mundo de One Piece o crear tu propio escenario y sus personajes. Si quieres, puedes acompañar
+              el texto con un dibujo de alguna de sus escenas.
+            </p>
+            <p>
+              Antes de presentarlo, vuelve a leerlo con calma. Comprueba que se entiende quién es el protagonista, qué
+              le ocurre y cómo termina la historia. Revisa también la ortografía y los diálogos. A veces, leer el texto
+              en voz alta ayuda a encontrar frases que no suenan bien.
+            </p>
+            <p>
+              También puedes enseñárselo a otra persona y preguntarle si hay algo que no ha entendido o que le gustaría
+              conocer mejor. En los talleres tendrás la oportunidad de compartir tus ideas y revisar el relato con ayuda
+              de los docentes.
+            </p>
+            <p>
+              Si quieres conocer quién te acompañará durante las jornadas,
+              <a href="./speakers.html">descubre a nuestros docentes</a>
+              y qué trabajarás con cada uno.
+            </p>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <include src="./views/footer.html"></include>
+    <script type="module" src="./assets/scripts/main.js"></script>
+    <!-- do not remove this line! -->
+  </body>
+</html>

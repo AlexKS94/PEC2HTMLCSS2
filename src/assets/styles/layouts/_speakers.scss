@@ -1,0 +1,98 @@
+@use '../variables' as var;
+@use '../functions' as fun;
+
+.docentes {
+  padding-block: fun.separacion(10);
+
+  &__titulo {
+    margin: 0 0 fun.separacion(8);
+    font-family: var.$fuente-titulos;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var.$color-texto-principal;
+    text-align: center;
+  }
+
+  &__lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fun.separacion(10) fun.separacion(6);
+  }
+
+  &__texto-final {
+    margin: fun.separacion(12) 0 0;
+    font-size: 0.875rem;
+    color: var.$color-texto-secundario;
+    text-align: center;
+  }
+}
+
+.docente {
+  flex: 0 0 100%;
+  min-width: 0;
+  text-align: center;
+  container-name: docente;
+  container-type: inline-size;
+
+  &__foto {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    background-color: var.$color-fondo-cabecera;
+  }
+
+  &__informacion {
+    padding: fun.separacion(4) fun.separacion(2) 0;
+  }
+
+  &__nombre {
+    margin: 0 0 fun.separacion(2);
+    font-family: var.$fuente-titulos;
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.25;
+    color: var.$color-texto-principal;
+  }
+
+  &__descripcion {
+    max-width: 36ch;
+    margin: 0 auto;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var.$color-texto-secundario;
+  }
+
+  &__ampliar-imagen {
+    display: block;
+    cursor: zoom-in;
+  }
+}
+
+@media (min-width: var.$pantalla-tablet) {
+  .docente {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (min-width: var.$pantalla-escritorio) {
+  .docente {
+    flex-basis: calc((100% - 3rem) / 3);
+  }
+}
+
+@container docente (min-width: 22rem) {
+  .docente__informacion {
+    padding-inline: fun.separacion(5);
+  }
+
+  .docente__nombre {
+    font-size: 1.5rem;
+  }
+
+  .docente__descripcion {
+    font-size: 1rem;
+  }
+}

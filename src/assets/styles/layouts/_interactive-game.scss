@@ -1,0 +1,187 @@
+@use '../variables' as var;
+@use '../functions' as fun;
+@layer herramientas-base, herramientas-estados;
+
+.juego {
+  width: min(100% - 2rem, 70rem);
+  margin-inline: auto;
+  padding-block: fun.separacion(10);
+
+  &__cabecera {
+    max-width: 46rem;
+    margin-inline: auto;
+    margin-bottom: fun.separacion(8);
+    text-align: center;
+  }
+
+  &__titulo {
+    font-family: var.$fuente-titulos;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var.$color-texto-principal;
+  }
+
+  &__contenido {
+    container-name: zona-juego;
+    container-type: inline-size;
+  }
+
+  &__resultado {
+    max-width: 32rem;
+    margin-inline: auto;
+    margin-bottom: fun.separacion(8);
+    text-align: center;
+  }
+
+  &__subtitulo {
+    margin-bottom: fun.separacion(4);
+    font-family: var.$fuente-titulos;
+    font-size: clamp(1.25rem, 3cqi, 1.75rem);
+    text-align: center;
+    font-weight: 400;
+  }
+
+  &__puntuacion {
+    margin-bottom: fun.separacion(3);
+    font-size: clamp(2rem, 6cqi, 3rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var.$color-enlaces;
+  }
+
+  &__mensaje {
+    min-height: 3.5em;
+    margin-top: fun.separacion(4);
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    color: var.$color-texto-secundario;
+  }
+
+  &__paneles {
+    display: grid;
+    gap: fun.separacion(8);
+  }
+
+  &__panel {
+    min-width: 0;
+  }
+
+  &__marco {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var.$color-texto-principal;
+    border-radius: 1.5rem;
+    background-color: #ffffff;
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, var.$color-bordes 1px, transparent 1px),
+        linear-gradient(to bottom, var.$color-bordes 1px, transparent 1px);
+      background-size: 10% 10%;
+      opacity: 0.4;
+      pointer-events: none;
+      content: '';
+    }
+  }
+
+  &__referencia,
+  &__lienzo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  &__lienzo {
+    touch-action: none;
+    cursor: crosshair;
+  }
+
+  &__nombre,
+  &__ayuda {
+    margin-top: fun.separacion(3);
+    margin-bottom: 0;
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  &__nombre {
+    font-weight: 700;
+  }
+
+  &__herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fun.separacion(4);
+    align-items: center;
+    justify-content: center;
+    margin-block: fun.separacion(8);
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: fun.separacion(4);
+    justify-content: center;
+  }
+
+  &__nota {
+    max-width: 65ch;
+    margin: fun.separacion(6) auto 0;
+    font-size: 0.8125rem;
+    color: var.$color-texto-secundario;
+    text-align: center;
+  }
+}
+
+.juego__acciones .btn {
+  display: inline-flex;
+  gap: fun.separacion(3);
+  align-items: center;
+  justify-content: center;
+}
+
+.juego__herramientas svg,
+.juego__acciones svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+@layer herramientas-base {
+  .juego__herramienta {
+    display: inline-flex;
+    gap: fun.separacion(3);
+    align-items: center;
+    min-height: 2.75rem;
+    padding: fun.separacion(3) fun.separacion(5);
+    border: 1px solid var.$color-bordes;
+    border-radius: 0.5rem;
+    font: inherit;
+    color: var.$color-texto-principal;
+    background-color: var.$color-fondo-cabecera;
+    cursor: pointer;
+  }
+}
+
+@layer herramientas-estados {
+  .juego__herramienta:hover {
+    background-color: var.$color-fondo-pagina;
+    background-color: color-mix(in oklch, var.$color-fondo-pagina 80%, var.$color-enlaces);
+  }
+
+  .juego__herramienta[aria-pressed='true'] {
+    border-color: var.$color-enlaces;
+    color: var.$color-texto-claro;
+    background-color: var.$color-enlaces;
+  }
+}
+
+@container zona-juego (min-width: 42rem) {
+  .juego__paneles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
